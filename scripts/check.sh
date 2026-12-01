@@ -52,6 +52,12 @@ if [ -n "$full_reason" ]; then
     exec "$root/scripts/gates.sh"
 fi
 
+# Keep the per-round check aligned with the land gates: this also runs for docs-only rounds.
+if ! "$root/scripts/genmap.sh" --check; then
+    echo "CHECK FAILED: deviation-why (scripts/genmap.sh --check)"
+    exit 1
+fi
+
 dirlist="$(printf '%s\n' $dirs | sed 's/.*DIR://' | sort -u)"
 if [ -z "$dirlist" ]; then
     echo "check: docs-only round ($(printf '%s\n' "$changed" | wc -l | tr -d ' ') file(s)) — no gate can change; fmt only"
